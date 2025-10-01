@@ -1,0 +1,75 @@
+
+#:kivy 2.1.0
+
+<MinesweeperManager>:
+    SettingsScreen:
+        name: 'settings'
+    GameScreen:
+        name: 'game'
+
+<SettingsScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: '20dp'
+        spacing: '10dp'
+
+        Label:
+            text: 'Game Settings'
+            font_size: '32sp'
+            size_hint_y: None
+            height: '40dp'
+
+        BoxLayout:
+            size_hint_y: None
+            height: '30dp'
+            Label:
+                text: 'Board Size (e.g., 10)'
+            TextInput:
+                id: board_size_input
+                text: '10'
+                multiline: False
+                input_filter: 'int'
+
+        BoxLayout:
+            size_hint_y: None
+            height: '30dp'
+            Label:
+                text: 'Number of Mines'
+            TextInput:
+                id: mines_input
+                text: '10'
+                multiline: False
+                input_filter: 'int'
+
+        Button:
+            text: 'Start Game'
+            font_size: '24sp'
+            size_hint_y: None
+            height: '50dp'
+            on_press:
+                # Update the game widget properties with the input values
+                # Ensure values are not empty and are valid numbers
+                app.root.get_screen('game').ids.game_widget.board_size = int(board_size_input.text) if board_size_input.text else 10
+                app.root.get_screen('game').ids.game_widget.num_mines = int(mines_input.text) if mines_input.text else 10
+                # Switch to the game screen
+                app.root.current = 'game'
+
+        Label: # Spacer
+            text: ''
+
+<GameScreen>:
+    MinesweeperGame:
+        id: game_widget
+
+<CellWidget>:
+    font_size: '20sp'
+    background_normal: '' # Allows background_color to work
+    on_text:
+        if self.text == '1': self.color = (0, 0, 1, 1) # Blue
+        elif self.text == '2': self.color = (0, 0.5, 0, 1) # Green
+        elif self.text == '3': self.color = (1, 0, 0, 1) # Red
+        elif self.text == '4': self.color = (0, 0, 0.5, 1) # Dark Blue
+        elif self.text == '5': self.color = (0.5, 0, 0, 1) # Dark Red
+        elif self.text == '6': self.color = (0, 0.5, 0.5, 1) # Teal
+        elif self.text == '7': self.color = (0, 0, 0, 1) # Black
+        elif self.text == '8': self.color = (0.5, 0.5, 0.5, 1) # Gray

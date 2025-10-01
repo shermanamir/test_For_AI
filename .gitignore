@@ -1,0 +1,16 @@
+
+# Buildozer and build artifacts
+.buildozer/
+bin/
+build/
+dist/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# PyInstaller spec files
+*.spec
+
+# IDE settings
+.idea/
